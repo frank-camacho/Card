@@ -1,0 +1,3 @@
+// Collection (user inventory)
+
+export {};

@@ -1,0 +1,3 @@
+// Inventory repository
+
+export {};

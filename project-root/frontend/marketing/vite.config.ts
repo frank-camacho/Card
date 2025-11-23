@@ -1,0 +1,3 @@
+// Vite config placeholder
+
+export {};

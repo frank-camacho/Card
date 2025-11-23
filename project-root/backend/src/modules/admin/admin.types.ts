@@ -1,0 +1,3 @@
+// Admin types
+
+export {};
