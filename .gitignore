@@ -1,0 +1,17 @@
+# Visual Studio / Windows
+.vscode/
+*.user
+*.suo
+*.cache
+
+# Node
+node_modules/
+npm-debug.log
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+Desktop.ini
