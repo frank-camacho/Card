@@ -8,67 +8,65 @@ import {
 
 export default function AdminDashboardPage() {
   return (
-    <div style={pageStyles.wrapper}>
-      <header style={pageStyles.header}>
+    <div className="page">
+      <header className="header">
         <div>
           <h1 style={{ margin: 0 }}>Panel de Administración</h1>
-          <p style={{ margin: "4px 0 0", color: "#4b5563" }}>
-            Visión general de catálogo, lotes y pedidos.
-          </p>
+          <p className="muted">Visión general de catálogo, lotes y pedidos.</p>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
-          <button style={pageStyles.secondaryButton}>Nuevo lote</button>
-          <button style={pageStyles.primaryButton}>Generar cartas</button>
+          <button className="btn-secondary">Nuevo lote</button>
+          <button className="btn-primary">Generar cartas</button>
         </div>
       </header>
 
-      <section style={pageStyles.grid}>
+      <section className="grid">
         {mockAdminMetrics.map((m) => (
-          <div key={m.label} style={cardStyle}>
-            <p style={muted}>{m.label}</p>
-            <div style={bigNumber}>{m.value}</div>
-            {m.helper && <p style={muted}>{m.helper}</p>}
+          <div key={m.label} className="card">
+            <p className="muted">{m.label}</p>
+            <div className="big">{m.value}</div>
+            {m.helper && <p className="muted">{m.helper}</p>}
           </div>
         ))}
       </section>
 
-      <section style={pageStyles.twoCols}>
-        <div style={cardStyle}>
-          <div style={sectionHeader}>
-            <h3 style={cardTitle}>Lotes en preparación</h3>
-            <button style={linkButton}>Ver todos</button>
+      <section className="two-cols">
+        <div className="card">
+          <div className="section-header">
+            <h3 style={{ margin: 0 }}>Lotes en preparación</h3>
+            <button className="link-btn">Ver todos</button>
           </div>
-          <div style={table}>
+          <div className="table">
             {mockPendingLots.map((row) => (
-              <div key={row.id} style={tableRow}>
+              <div key={row.id} className="row">
                 <div>
                   <strong>{row.name}</strong>
-                  <p style={muted}>ID: {row.id}</p>
+                  <p className="muted">ID: {row.id}</p>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <p style={muted}>{row.status}</p>
-                  <p style={muted}>Actualizado: {row.updatedAt}</p>
+                  <p className="muted">{row.status}</p>
+                  <p className="muted">Actualizado: {row.updatedAt}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div style={cardStyle}>
-          <div style={sectionHeader}>
-            <h3 style={cardTitle}>Pedidos pendientes</h3>
-            <button style={linkButton}>Ir a Orders</button>
+        <div className="card">
+          <div className="section-header">
+            <h3 style={{ margin: 0 }}>Pedidos pendientes</h3>
+            <button className="link-btn">Ir a Orders</button>
           </div>
-          <div style={table}>
+          <div className="table">
             {mockOpenOrders.map((row) => (
-              <div key={row.id} style={tableRow}>
+              <div key={row.id} className="row">
                 <div>
                   <strong>{row.id}</strong>
-                  <p style={muted}>{row.status}</p>
+                  <p className="muted">{row.status}</p>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <p style={muted}>{row.name}</p>
-                  <p style={muted}>{row.updatedAt}</p>
+                  <p className="muted">{row.name}</p>
+                  <p className="muted">{row.updatedAt}</p>
                 </div>
               </div>
             ))}
@@ -76,16 +74,16 @@ export default function AdminDashboardPage() {
         </div>
       </section>
 
-      <section style={{ ...cardStyle, marginTop: 12 }}>
-        <div style={sectionHeader}>
-          <h3 style={cardTitle}>Vista previa de cartas</h3>
-          <button style={linkButton}>Ver catálogo</button>
+      <section className="card" style={{ marginTop: 12 }}>
+        <div className="section-header">
+          <h3 style={{ margin: 0 }}>Vista previa de cartas</h3>
+          <button className="link-btn">Ver catálogo</button>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12 }}>
+        <div className="gallery">
           {mockPreviewCards.map((card) => (
-            <figure key={card.id} style={{ margin: 0, background: "#f9fafb", borderRadius: 8, overflow: "hidden" }}>
+            <figure key={card.id}>
               <img src={card.imageUrl} alt={card.name} style={{ width: "100%", display: "block" }} />
-              <figcaption style={{ padding: "8px 10px", fontSize: 14 }}>{card.name}</figcaption>
+              <figcaption>{card.name}</figcaption>
             </figure>
           ))}
         </div>
@@ -93,95 +91,3 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
-
-const pageStyles: Record<string, React.CSSProperties> = {
-  wrapper: {
-    fontFamily: "Segoe UI, sans-serif",
-    padding: "24px",
-    backgroundColor: "#f9fafb",
-    color: "#111827",
-  },
-  header: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginBottom: "16px",
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-    gap: "12px",
-    marginBottom: "16px",
-  },
-  twoCols: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-    gap: "12px",
-  },
-  primaryButton: {
-    backgroundColor: "#2563eb",
-    color: "white",
-    padding: "10px 14px",
-    border: "none",
-    borderRadius: 8,
-    cursor: "pointer",
-  },
-  secondaryButton: {
-    backgroundColor: "#e5e7eb",
-    color: "#111827",
-    padding: "10px 14px",
-    border: "none",
-    borderRadius: 8,
-    cursor: "pointer",
-  },
-};
-
-const cardStyle: React.CSSProperties = {
-  background: "white",
-  padding: "14px",
-  borderRadius: 12,
-  boxShadow: "0 4px 8px rgba(0,0,0,0.04)",
-};
-
-const cardTitle: React.CSSProperties = {
-  margin: "0 0 8px",
-};
-
-const bigNumber: React.CSSProperties = {
-  fontSize: "26px",
-  fontWeight: 700,
-  margin: "4px 0",
-};
-
-const muted: React.CSSProperties = {
-  margin: 0,
-  color: "#6b7280",
-  fontSize: "14px",
-};
-
-const sectionHeader: React.CSSProperties = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  marginBottom: 8,
-};
-
-const table: React.CSSProperties = {
-  display: "grid",
-  gap: 8,
-};
-
-const tableRow: React.CSSProperties = {
-  display: "flex",
-  justifyContent: "space-between",
-  padding: "10px 0",
-  borderBottom: "1px solid #e5e7eb",
-};
-
-const linkButton: React.CSSProperties = {
-  background: "transparent",
-  border: "none",
-  color: "#2563eb",
-  cursor: "pointer",
-  fontWeight: 600,
-};
