@@ -31,7 +31,10 @@ export function createCatalogRouter(service: CatalogService) {
 	// CARD DEFINITIONS
 	router.post("/catalog/lots/:lotId/cards/generate", controller.generateCardDefinitionsForLot);
 	router.get("/catalog/cards", controller.listCardDefinitions);
+	router.get("/catalog/cards/:cardId", controller.getCardDefinition);
+	router.post("/catalog/cards", controller.createCardDefinition);
+	router.put("/catalog/cards/:cardId", controller.updateCardDefinition);
+	router.delete("/catalog/cards/:cardId", controller.deleteCardDefinition);
 
 	return router;
 }
-

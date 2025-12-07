@@ -150,11 +150,13 @@ export class DefaultUnlocksService implements UnlocksService {
     // Monthly
     for (const m of overview.monthlyProgress) {
       if (!m.isComplete) continue;
-      // Only attempt if lotId is available; inventory may leave lotId empty.
-      if (!m.lotId) continue; // TODO: derive lotId from catalog if needed
+      const lotId =
+        m.lotId ||
+        (await this.deriveLotIdFromCatalog(userId, m.year, m.month, m.tierLevel));
+      if (!lotId) continue;
       // ignore result
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      await this.checkAndUnlockMonthly(userId, m.year, m.month, m.tierLevel, m.lotId);
+      await this.checkAndUnlockMonthly(userId, m.year, m.month, m.tierLevel, lotId);
     }
 
     // Annual
@@ -186,18 +188,32 @@ export class DefaultUnlocksService implements UnlocksService {
     return p ?? { year: unlock.year, seriesId: unlock.seriesId, seriesIndex: unlock.seriesIndex, seriesCode: unlock.seriesCode, seriesName: unlock.seriesName, requiredFragments: 1200, ownedFragments: 0, isComplete: false };
   }
 
-  private buildMonthlyArtworkId(year: number, month: number, tierLevel: import("../catalog/catalog.types").TierLevel, lotId: string): string {
-    // Placeholder artwork id generation. TODO: replace with proper artwork entity creation.
+  private buildMonthlyArtworkId(
+    year: number,
+    month: number,
+    tierLevel: import("../catalog/catalog.types").TierLevel,
+    lotId: string
+  ): string {
     return `monthly_${year}_${String(month).padStart(2, "0")}_${tierLevel}_${lotId}`;
   }
 
   private buildAnnualArtworkId(year: number, seriesId: string): string {
-    // Placeholder artwork id generation. TODO: replace with proper artwork entity creation.
     return `annual_${year}_${seriesId}`;
+  }
+
+  private async deriveLotIdFromCatalog(
+    userId: string,
+    year: number,
+    month: number,
+    tierLevel: import("../catalog/catalog.types").TierLevel
+  ): Promise<string | null> {
+    const cards = await this.inventoryService.listUserCards(userId, {
+      year,
+      month,
+      tierLevel,
+    });
+    if (cards.length === 0) return null;
+    return cards[0].lotId;
   }
 }
 
-export { UnlocksService, DefaultUnlocksService };
-// Unlocks service
-
-export {};

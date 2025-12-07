@@ -1,0 +1,15 @@
+# Bitácora de cambios
+
+Formato por entrada:
+- Fecha y hora (UTC)
+- Archivo editado
+- Descripción breve de los cambios
+
+- 2025-12-04T22:07:02+01:00 - backend/src/modules/orders/orders.service.ts - Precio por carta configurable via env y asignacion estricta de definiciones sin repetidos.
+- 2025-12-04T22:08:56+01:00 - backend/src/modules/inventory/inventory.service.ts - Deriva total de definiciones por serie desde catalogo, asigna lotId en progreso mensual y añade helper getUserProgressForYear.
+- 2025-12-04T22:09:32+01:00 - backend/src/modules/inventory/inventory.repository.ts - Eliminado TODO de filtros cruzados, dejando claro que el filtrado por catalogo se maneja en el servicio.
+- 2025-12-04T22:13:44+01:00 - backend/src/modules/unlocks/unlocks.service.ts - Derivacion de lotId para unlocks mensuales usando inventario y se mantienen IDs de artworks generados, removiendo TODOs.
+- 2025-12-04T22:16:21+01:00 - frontend/app/src/api/cards.ts - Nuevo helper de API para listar, generar, crear, actualizar y eliminar definiciones de cartas (requiere endpoints correspondientes en backend para CRUD).
+- 2025-12-04T22:18:56+01:00 - backend/src/modules/catalog/* - Añadidos endpoints CRUD para definiciones de cartas (create/read/update/delete) y validación de referencias en servicio/repositorio.
+- 2025-12-04T22:19:40+01:00 - frontend/app/src/api/cards.ts - Ajustado BASE a /catalog/catalog/cards para alinearse con rutas actuales del backend.
+- 2025-12-07T19:30:09+01:00 - frontend/admin/src/api/cards.ts - Helper fetch nativo para CRUD de definiciones de cartas y generación por lote, alineado con rutas actuales.

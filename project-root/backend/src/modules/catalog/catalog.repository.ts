@@ -61,6 +61,18 @@ export interface CreateCardDefinitionInput {
 	sideB: CardFragmentRef;
 }
 
+export interface UpdateCardDefinitionInput {
+	lotId?: string;
+	seriesId?: string;
+	tierId?: string;
+	year?: number;
+	month?: number;
+	seriesIndex?: number;
+	cardNumber?: number;
+	sideA?: CardFragmentRef;
+	sideB?: CardFragmentRef;
+}
+
 /**
  * Repository interface for the catalog domain.
  * All methods are asynchronous to allow easy replacement with a real database.
@@ -88,6 +100,8 @@ export interface CatalogRepository {
 	createCardDefinition(input: CreateCardDefinitionInput): Promise<CardDefinition>;
 	bulkCreateCardDefinitions(inputs: CreateCardDefinitionInput[]): Promise<CardDefinition[]>;
 	findCardDefinitionById(cardDefId: string): Promise<CardDefinition | null>;
+	updateCardDefinition(cardDefId: string, input: UpdateCardDefinitionInput): Promise<CardDefinition | null>;
+	deleteCardDefinition(cardDefId: string): Promise<boolean>;
 	listCardDefinitions(filters: CardDefinitionFilters): Promise<CardDefinition[]>;
 }
 
@@ -260,6 +274,30 @@ export class InMemoryCatalogRepository implements CatalogRepository {
 
 	public async findCardDefinitionById(cardDefId: string): Promise<CardDefinition | null> {
 		return this.cardDefinitions.get(cardDefId) ?? null;
+	}
+
+	public async updateCardDefinition(cardDefId: string, input: UpdateCardDefinitionInput): Promise<CardDefinition | null> {
+		const existing = this.cardDefinitions.get(cardDefId);
+		if (!existing) return null;
+		const updated: CardDefinition = {
+			...existing,
+			lotId: input.lotId ?? existing.lotId,
+			seriesId: input.seriesId ?? existing.seriesId,
+			tierId: input.tierId ?? existing.tierId,
+			year: input.year ?? existing.year,
+			month: input.month ?? existing.month,
+			seriesIndex: input.seriesIndex ?? existing.seriesIndex,
+			cardNumber: input.cardNumber ?? existing.cardNumber,
+			sideA: input.sideA ?? existing.sideA,
+			sideB: input.sideB ?? existing.sideB,
+			updatedAt: new Date(),
+		};
+		this.cardDefinitions.set(cardDefId, updated);
+		return updated;
+	}
+
+	public async deleteCardDefinition(cardDefId: string): Promise<boolean> {
+		return this.cardDefinitions.delete(cardDefId);
 	}
 
 	public async listCardDefinitions(filters: CardDefinitionFilters): Promise<CardDefinition[]> {

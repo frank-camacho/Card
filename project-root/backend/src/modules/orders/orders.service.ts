@@ -18,7 +18,13 @@ import {
   UpdateTierStockInput,
 } from "./orders.repository";
 
-import { Lot, Tier, TierLevel, CardDefinition, CardDefinitionFilters } from "../catalog/catalog.types";
+import {
+  Lot,
+  Tier,
+  TierLevel,
+  CardDefinition,
+  CardDefinitionFilters,
+} from "../catalog/catalog.types";
 import { CatalogRepository } from "../catalog/catalog.repository";
 
 import { InventoryRepository } from "../inventory/inventory.repository";
@@ -35,10 +41,19 @@ export interface OrdersService {
   listAvailableTiersForLot(lotId: string): Promise<TierStatus[]>;
 
   createOrder(input: CreateOrderInput): Promise<Order>;
-  confirmOrderPayment(orderId: string, payment: PaymentConfirmationInput): Promise<PurchaseResult[]>;
+  confirmOrderPayment(
+    orderId: string,
+    payment: PaymentConfirmationInput
+  ): Promise<PurchaseResult[]>;
   cancelOrder(orderId: string): Promise<Order>;
 
-  purchaseRandomCards(userId: string, lotId: string, tierId: string, quantity: number, currency: string): Promise<PurchaseResult>;
+  purchaseRandomCards(
+    userId: string,
+    lotId: string,
+    tierId: string,
+    quantity: number,
+    currency: string
+  ): Promise<PurchaseResult>;
 }
 
 /**
@@ -47,13 +62,22 @@ export interface OrdersService {
  * Constructor receives repository dependencies (no DB access here).
  */
 export class DefaultOrdersService implements OrdersService {
-  private readonly PRICE_PER_CARD = 3; // placeholder price TODO: make configurable
+  private readonly pricePerCard: number;
 
   constructor(
     private readonly ordersRepository: OrdersRepository,
     private readonly catalogRepository: CatalogRepository,
-    private readonly inventoryRepository: InventoryRepository,
-  ) {}
+    private readonly inventoryRepository: InventoryRepository
+  ) {
+    this.pricePerCard = this.resolvePricePerCard();
+  }
+
+  private resolvePricePerCard(): number {
+    const raw = process.env.PRICE_PER_CARD;
+    const parsed = raw ? Number(raw) : NaN;
+    if (Number.isFinite(parsed) && parsed > 0) return parsed;
+    return 3; // default
+  }
 
   /**
    * A tier can be opened when all lower-order tiers in the same lot are SOLD_OUT,
@@ -62,7 +86,8 @@ export class DefaultOrdersService implements OrdersService {
   public async canOpenTier(lotId: string, tier: Tier): Promise<boolean> {
     // If the tier already has stock info and availability OPEN, allow opening
     const current = await this.ordersRepository.getTierStockInfo(lotId, tier.id);
-    if (current && current.availability === TierAvailabilityStatus.OPEN) return true;
+    if (current && current.availability === TierAvailabilityStatus.OPEN)
+      return true;
 
     // Fetch all tiers for the lot to find lower-order tiers
     const allTiers = await this.catalogRepository.listTiersByLot(lotId);
@@ -84,7 +109,10 @@ export class DefaultOrdersService implements OrdersService {
   /**
    * Combine catalog tier information with tier stock info to build a TierStatus.
    */
-  public async getTierStatus(lotId: string, tierId: string): Promise<TierStatus | null> {
+  public async getTierStatus(
+    lotId: string,
+    tierId: string
+  ): Promise<TierStatus | null> {
     const tier = await this.catalogRepository.findTierById(tierId);
     if (!tier) return null;
 
@@ -93,7 +121,9 @@ export class DefaultOrdersService implements OrdersService {
       // initialize assumed stock using number of series
       const series = await this.catalogRepository.listSeriesByLot(lotId);
       const totalCards = tier.totalPerSeries * Math.max(0, series.length);
-      const availability = (await this.canOpenTier(lotId, tier)) ? TierAvailabilityStatus.OPEN : TierAvailabilityStatus.LOCKED;
+      const availability = (await this.canOpenTier(lotId, tier))
+        ? TierAvailabilityStatus.OPEN
+        : TierAvailabilityStatus.LOCKED;
       stock = {
         lotId,
         tierId: tier.id,
@@ -123,7 +153,9 @@ export class DefaultOrdersService implements OrdersService {
   /**
    * List tier statuses for a lot, sorted by tier.order ascending.
    */
-  public async listAvailableTiersForLot(lotId: string): Promise<TierStatus[]> {
+  public async listAvailableTiersForLot(
+    lotId: string
+  ): Promise<TierStatus[]> {
     const tiers = await this.catalogRepository.listTiersByLot(lotId);
     const statuses: TierStatus[] = [];
     for (const t of tiers.sort((a, b) => a.order - b.order)) {
@@ -147,7 +179,10 @@ export class DefaultOrdersService implements OrdersService {
       if (tier.lotId !== it.lotId) throw new Error("Tier does not belong to lot");
 
       // Derive stock (may be missing)
-      let stock = await this.ordersRepository.getTierStockInfo(it.lotId, it.tierId);
+      let stock = await this.ordersRepository.getTierStockInfo(
+        it.lotId,
+        it.tierId
+      );
       if (!stock) {
         const series = await this.catalogRepository.listSeriesByLot(it.lotId);
         const totalCards = tier.totalPerSeries * Math.max(0, series.length);
@@ -160,15 +195,18 @@ export class DefaultOrdersService implements OrdersService {
           totalCards,
           soldCards: 0,
           remainingCards: totalCards,
-          availability: (await this.canOpenTier(it.lotId, tier)) ? TierAvailabilityStatus.OPEN : TierAvailabilityStatus.LOCKED,
+          availability: (await this.canOpenTier(it.lotId, tier))
+            ? TierAvailabilityStatus.OPEN
+            : TierAvailabilityStatus.LOCKED,
         } as TierStockInfo;
       }
 
-      if (stock.availability !== TierAvailabilityStatus.OPEN) throw new Error("Tier is locked");
-      if (stock.remainingCards < it.quantity) throw new Error("Not enough stock for tier");
+      if (stock.availability !== TierAvailabilityStatus.OPEN)
+        throw new Error("Tier is locked");
+      if (stock.remainingCards < it.quantity)
+        throw new Error("Not enough stock for tier");
 
-      // price placeholder
-      const unitPrice = this.PRICE_PER_CARD;
+      const unitPrice = this.pricePerCard;
       itemsForRepo.push({
         lotId: it.lotId,
         tierId: it.tierId,
@@ -193,21 +231,31 @@ export class DefaultOrdersService implements OrdersService {
   /**
    * Confirm payment and assign card definitions + create card instances.
    */
-  public async confirmOrderPayment(orderId: string, payment: PaymentConfirmationInput): Promise<PurchaseResult[]> {
+  public async confirmOrderPayment(
+    orderId: string,
+    payment: PaymentConfirmationInput
+  ): Promise<PurchaseResult[]> {
     const order = await this.ordersRepository.findOrderById(orderId);
     if (!order) throw new Error("Order not found");
-    if (order.status === OrderStatus.CONFIRMED) throw new Error("Order is already confirmed");
-    if (order.status === OrderStatus.CANCELLED) throw new Error("Order is already cancelled");
+    if (order.status === OrderStatus.CONFIRMED)
+      throw new Error("Order is already confirmed");
+    if (order.status === OrderStatus.CANCELLED)
+      throw new Error("Order is already cancelled");
 
     // Basic validation
-    if (payment.currency !== order.currency) throw new Error("Currency mismatch");
-    if (payment.paidAmount !== order.totalAmount) throw new Error("Paid amount mismatch");
+    if (payment.currency !== order.currency)
+      throw new Error("Currency mismatch");
+    if (payment.paidAmount !== order.totalAmount)
+      throw new Error("Paid amount mismatch");
 
     const results: PurchaseResult[] = [];
 
     for (const item of order.items) {
       // Get available card definitions
-      const defs = await this.catalogRepository.listCardDefinitions({ lotId: item.lotId, tierId: item.tierId } as CardDefinitionFilters);
+      const defs = await this.catalogRepository.listCardDefinitions({
+        lotId: item.lotId,
+        tierId: item.tierId,
+      } as CardDefinitionFilters);
       if (!defs || defs.length === 0) {
         // No definitions created yet
         throw new Error("No card definitions available for tier");
@@ -217,36 +265,57 @@ export class DefaultOrdersService implements OrdersService {
       const picked = this.pickRandomCardDefinitions(defs, item.quantity);
 
       // Create card instances for the user
-      const createInputs = picked.map((cdId) => ({ userId: order.userId, cardDefinitionId: cdId }));
-      const createdInstances = await this.inventoryRepository.bulkCreateCardInstances(createInputs);
+      const createInputs = picked.map((cdId) => ({
+        userId: order.userId,
+        cardDefinitionId: cdId,
+      }));
+      const createdInstances =
+        await this.inventoryRepository.bulkCreateCardInstances(createInputs);
 
       // Update tier stock (increase soldCards by quantity)
       // Ensure tier stock exists first
-      let stock = await this.ordersRepository.getTierStockInfo(item.lotId, item.tierId);
+      let stock = await this.ordersRepository.getTierStockInfo(
+        item.lotId,
+        item.tierId
+      );
       if (!stock) {
         const tier = await this.catalogRepository.findTierById(item.tierId);
+        if (!tier) {
+          throw new Error(`Tier not found: ${item.tierId}`);
+        }
+
         const series = await this.catalogRepository.listSeriesByLot(item.lotId);
-        const totalCards = tier ? tier.totalPerSeries * Math.max(0, series.length) : createdInstances.length;
-        const availability = (await this.canOpenTier(item.lotId, tier!)) ? TierAvailabilityStatus.OPEN : TierAvailabilityStatus.LOCKED;
+        const totalCards = tier.totalPerSeries * Math.max(0, series.length);
+        const availability = (await this.canOpenTier(item.lotId, tier))
+          ? TierAvailabilityStatus.OPEN
+          : TierAvailabilityStatus.LOCKED;
+
         stock = {
           lotId: item.lotId,
           tierId: item.tierId,
-          tierLevel: tier!.level,
-          displayName: tier!.displayName,
-          order: tier!.order,
+          tierLevel: tier.level,
+          displayName: tier.displayName,
+          order: tier.order,
           totalCards,
           soldCards: 0,
           remainingCards: totalCards,
           availability,
         } as TierStockInfo;
+
         await this.ordersRepository.upsertTierStockInfo(stock);
       }
-
-      const updatedStock = await this.ordersRepository.updateTierStock({ lotId: item.lotId, tierId: item.tierId, soldDelta: item.quantity } as UpdateTierStockInput);
+      const updatedStock = await this.ordersRepository.updateTierStock({
+        lotId: item.lotId,
+        tierId: item.tierId,
+        soldDelta: item.quantity,
+      } as UpdateTierStockInput);
       if (!updatedStock) throw new Error("Failed to update tier stock");
 
       // If sold out, mark availability
-      if (updatedStock.remainingCards === 0 && updatedStock.availability !== TierAvailabilityStatus.SOLD_OUT) {
+      if (
+        updatedStock.remainingCards === 0 &&
+        updatedStock.availability !== TierAvailabilityStatus.SOLD_OUT
+      ) {
         updatedStock.availability = TierAvailabilityStatus.SOLD_OUT;
         await this.ordersRepository.upsertTierStockInfo(updatedStock);
       }
@@ -257,14 +326,19 @@ export class DefaultOrdersService implements OrdersService {
         lotId: item.lotId,
         tierId: item.tierId,
         quantity: item.quantity,
-        cardDefinitionIds: createdInstances.map((ci) => ci.cardDefinitionId),
+        cardDefinitionIds: createdInstances.map(
+          (ci: CardInstance) => ci.cardDefinitionId
+        ),
       };
 
       results.push(pr);
     }
 
     // Update order status to CONFIRMED and payment to PAID
-    await this.ordersRepository.updateOrder(order.id, { status: OrderStatus.CONFIRMED, paymentStatus: PaymentStatus.PAID } as UpdateOrderStatusInput);
+    await this.ordersRepository.updateOrder(order.id, {
+      status: OrderStatus.CONFIRMED,
+      paymentStatus: PaymentStatus.PAID,
+    } as UpdateOrderStatusInput);
 
     return results;
   }
@@ -275,10 +349,13 @@ export class DefaultOrdersService implements OrdersService {
   public async cancelOrder(orderId: string): Promise<Order> {
     const order = await this.ordersRepository.findOrderById(orderId);
     if (!order) throw new Error("Order not found");
-    if (order.status === OrderStatus.CONFIRMED) throw new Error("Cannot cancel a confirmed order");
+    if (order.status === OrderStatus.CONFIRMED)
+      throw new Error("Cannot cancel a confirmed order");
     if (order.status === OrderStatus.CANCELLED) return order;
 
-    const updated = await this.ordersRepository.updateOrder(orderId, { status: OrderStatus.CANCELLED } as UpdateOrderStatusInput);
+    const updated = await this.ordersRepository.updateOrder(orderId, {
+      status: OrderStatus.CANCELLED,
+    } as UpdateOrderStatusInput);
     if (!updated) throw new Error("Failed to cancel order");
     return updated;
   }
@@ -287,7 +364,13 @@ export class DefaultOrdersService implements OrdersService {
    * Convenience helper: create + confirm an order in one step, returning the purchase
    * result for the single item.
    */
-  public async purchaseRandomCards(userId: string, lotId: string, tierId: string, quantity: number, currency: string): Promise<PurchaseResult> {
+  public async purchaseRandomCards(
+    userId: string,
+    lotId: string,
+    tierId: string,
+    quantity: number,
+    currency: string
+  ): Promise<PurchaseResult> {
     const createInput: CreateOrderInput = {
       userId,
       currency,
@@ -310,34 +393,18 @@ export class DefaultOrdersService implements OrdersService {
 
   /**
    * Pick up to `quantity` random card definition ids from available definitions.
-   * Tries to pick unique ids when possible, otherwise allows repeats (TODO: implement strict allocation).
+   * Enforces unique picks; throws if not enough unique definitions.
    */
-  private pickRandomCardDefinitions(defs: CardDefinition[], quantity: number): string[] {
-    if (defs.length === 0) return [];
-    const ids = defs.map((d) => d.id);
-    const picked: string[] = [];
-
-    if (ids.length >= quantity) {
-      // pick unique
-      const pool = [...ids];
-      for (let i = 0; i < quantity; i++) {
-        const idx = Math.floor(Math.random() * pool.length);
-        picked.push(pool.splice(idx, 1)[0]);
-      }
-    } else {
-      // Not enough unique definitions; pick with replacement
-      for (let i = 0; i < quantity; i++) {
-        const idx = Math.floor(Math.random() * ids.length);
-        picked.push(ids[idx]);
-      }
-      // TODO: consider enforcing strict one-instance-per-definition allocation
+  private pickRandomCardDefinitions(
+    defs: CardDefinition[],
+    quantity: number
+  ): string[] {
+    if (defs.length < quantity) {
+      throw new Error("Not enough unique card definitions to fulfill order");
     }
 
-    return picked;
+    const pool = defs.map((d) => d.id);
+    const shuffled = pool.sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, quantity);
   }
 }
-
-export { OrdersService, DefaultOrdersService };
-// Orders service
-
-export {};

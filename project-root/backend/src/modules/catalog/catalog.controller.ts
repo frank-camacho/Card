@@ -212,6 +212,58 @@ export function createCatalogController(service: CatalogService) {
 		}
 	}
 
+	/**
+	 * GET /catalog/cards/:cardId
+	 */
+	async function getCardDefinition(req: Request, res: Response, next: NextFunction) {
+		try {
+			const { cardId } = req.params;
+			const card = await service.getCardDefinitionById(cardId);
+			if (!card) return res.status(404).json({ success: false, error: "Card definition not found" });
+			return res.json({ success: true, data: card });
+		} catch (err) {
+			return next(err);
+		}
+	}
+
+	/**
+	 * POST /catalog/cards
+	 */
+	async function createCardDefinition(req: Request, res: Response, next: NextFunction) {
+		try {
+			const card = await service.createCardDefinition(req.body);
+			return res.status(201).json({ success: true, data: card });
+		} catch (err) {
+			return next(err);
+		}
+	}
+
+	/**
+	 * PUT /catalog/cards/:cardId
+	 */
+	async function updateCardDefinition(req: Request, res: Response, next: NextFunction) {
+		try {
+			const { cardId } = req.params;
+			const card = await service.updateCardDefinition(cardId, req.body);
+			return res.json({ success: true, data: card });
+		} catch (err) {
+			return next(err);
+		}
+	}
+
+	/**
+	 * DELETE /catalog/cards/:cardId
+	 */
+	async function deleteCardDefinition(req: Request, res: Response, next: NextFunction) {
+		try {
+			const { cardId } = req.params;
+			await service.deleteCardDefinition(cardId);
+			return res.status(204).send();
+		} catch (err) {
+			return next(err);
+		}
+	}
+
 	return {
 		getLotById,
 		createLot,
@@ -225,6 +277,9 @@ export function createCatalogController(service: CatalogService) {
 		defineTiersForLot,
 		generateCardDefinitionsForLot,
 		listCardDefinitions,
+		getCardDefinition,
+		createCardDefinition,
+		updateCardDefinition,
+		deleteCardDefinition,
 	};
 }
-

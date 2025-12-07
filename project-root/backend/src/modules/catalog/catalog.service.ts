@@ -21,6 +21,7 @@ import {
 	UpdateSeriesInput,
 	CreateTierInput,
 	CreateCardDefinitionInput,
+	UpdateCardDefinitionInput,
 } from "./catalog.repository";
 
 /**
@@ -47,6 +48,9 @@ export interface CatalogService {
 
 	// Card definitions
 	generateCardDefinitionsForLot(lotId: string): Promise<CardDefinition[]>;
+	createCardDefinition(input: CreateCardDefinitionInput): Promise<CardDefinition>;
+	updateCardDefinition(cardDefId: string, input: UpdateCardDefinitionInput): Promise<CardDefinition>;
+	deleteCardDefinition(cardDefId: string): Promise<void>;
 	listCardDefinitions(filters: CardDefinitionFilters): Promise<CardDefinition[]>;
 	getCardDefinitionById(cardDefId: string): Promise<CardDefinition | null>;
 }
@@ -219,6 +223,51 @@ export class DefaultCatalogService implements CatalogService {
 
 	public async getCardDefinitionById(cardDefId: string): Promise<CardDefinition | null> {
 		return this.repository.findCardDefinitionById(cardDefId);
+	}
+
+	public async createCardDefinition(input: CreateCardDefinitionInput): Promise<CardDefinition> {
+		this.validateYearMonth(input.year, input.month);
+		await this.ensureCatalogRefs(input.lotId, input.seriesId, input.tierId);
+		return this.repository.createCardDefinition(input);
+	}
+
+	public async updateCardDefinition(cardDefId: string, input: UpdateCardDefinitionInput): Promise<CardDefinition> {
+		const existing = await this.repository.findCardDefinitionById(cardDefId);
+		if (!existing) throw new Error("Card definition not found");
+
+		const year = input.year ?? existing.year;
+		const month = input.month ?? existing.month;
+		this.validateYearMonth(year, month);
+
+		const lotId = input.lotId ?? existing.lotId;
+		const seriesId = input.seriesId ?? existing.seriesId;
+		const tierId = input.tierId ?? existing.tierId;
+		await this.ensureCatalogRefs(lotId, seriesId, tierId);
+
+		const updated = await this.repository.updateCardDefinition(cardDefId, input);
+		if (!updated) throw new Error("Card definition not found");
+		return updated;
+	}
+
+	public async deleteCardDefinition(cardDefId: string): Promise<void> {
+		const deleted = await this.repository.deleteCardDefinition(cardDefId);
+		if (!deleted) throw new Error("Card definition not found");
+	}
+
+	private async ensureCatalogRefs(lotId: string, seriesId: string, tierId: string) {
+		const lot = await this.repository.findLotById(lotId);
+		if (!lot) throw new Error("Lot not found");
+		const series = await this.repository.findSeriesById(seriesId);
+		if (!series) throw new Error("Series not found");
+		if (series.lotId !== lotId) throw new Error("Series does not belong to lot");
+		const tier = await this.repository.findTierById(tierId);
+		if (!tier) throw new Error("Tier not found");
+		if (tier.lotId !== lotId) throw new Error("Tier does not belong to lot");
+	}
+
+	private validateYearMonth(year: number, month: number) {
+		if (!Number.isInteger(year) || year <= 0) throw new Error("Invalid year");
+		if (!Number.isInteger(month) || month < 1 || month > 12) throw new Error("Invalid month");
 	}
 }
 
