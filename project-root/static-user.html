@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collectible Art · Usuario (mock)</title>
+  <style>
+    :root { --bg:#0b1220; --card:#0f172a; --text:#e2e8f0; --muted:#94a3b8; --primary:#38bdf8; --accent:#a855f7; --radius:12px; --shadow:0 10px 25px rgba(0,0,0,0.25); --font:"Segoe UI",system-ui,-apple-system,sans-serif; }
+    *{box-sizing:border-box} body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);} .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;} .sidebar{background:linear-gradient(180deg,#0b162b,#0a1020);padding:18px;box-shadow:2px 0 12px rgba(0,0,0,0.35);} .content{padding:20px;max-width:1080px;margin:0 auto;} .brand{display:flex;align-items:center;gap:10px;margin-bottom:16px;} .dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:inline-block;} .muted{color:var(--muted);margin:0;} .card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.05);} .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));} .two-cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));} .row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);} .badge{padding:4px 10px;border-radius:999px;font-weight:700;font-size:12px;} .locked{background:#3b1a2a;color:#fda4af;} .in-progress{background:#3b2a1a;color:#fcd34d;} .unlocked{background:#103225;color:#86efac;} .gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));} .gallery figure{margin:0;border-radius:10px;overflow:hidden;background:#111827;} .gallery figcaption{padding:8px 10px;font-size:14px;} h1,h2,h3{margin:0 0 6px;} button{background:linear-gradient(135deg,var(--primary),var(--accent));border:none;color:#0b1220;font-weight:700;padding:10px 12px;border-radius:10px;cursor:pointer;}
+    @media(max-width:900px){.app{grid-template-columns:1fr;}.sidebar{order:2}.content{order:1}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <strong>Collectible Art</strong>
+          <p class="muted">Demo local · Usuario</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="muted">Objetivo mensual</p>
+        <h3>Tier Rare · Puzzle</h3>
+        <p class="muted">Faltan 3 fragmentos</p>
+        <button>Ver progreso</button>
+      </div>
+      <div class="card">
+        <p class="muted">Atajos</p>
+        <ul class="muted" style="padding-left:16px;margin:6px 0 0;">
+          <li>Canjear código</li>
+          <li>Regalar carta</li>
+          <li>Explorar marketplace</li>
+        </ul>
+      </div>
+    </aside>
+    <main class="content">
+      <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <h1>Hola, Alex Collector</h1>
+          <p class="muted">Resumen rápido de tu avance, pedidos y desbloqueos.</p>
+        </div>
+        <button>Comprar cartas</button>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <h3>Inventario</h3>
+          <p class="muted">Total cartas</p>
+          <h2>65</h2>
+          <p class="muted">Definiciones únicas: 54</p>
+        </div>
+        <div class="card">
+          <h3>Pedidos</h3>
+          <p class="muted">Último pedido</p>
+          <h2>ORD-1021</h2>
+          <p class="muted">Estado: Confirmado</p>
+        </div>
+        <div class="card">
+          <h3>Próximo desbloqueo</h3>
+          <h2>3 fragmentos</h2>
+          <p class="muted">Tier Rare · Lote 2025-12</p>
+        </div>
+      </section>
+
+      <section class="two-cols">
+        <div class="card">
+          <h3>Progreso por tier</h3>
+          <div style="display:grid;gap:6px;">
+            <div class="row"><div><strong>Common</strong><p class="muted">48 obtenidas</p></div><span class="muted">52 restantes</span></div>
+            <div class="row"><div><strong>Rare</strong><p class="muted">12 obtenidas</p></div><span class="muted">18 restantes</span></div>
+            <div class="row"><div><strong>Epic</strong><p class="muted">4 obtenidas</p></div><span class="muted">6 restantes</span></div>
+            <div class="row"><div><strong>Mythic</strong><p class="muted">1 obtenida</p></div><span class="muted">4 restantes</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Desbloqueos</h3>
+          <div style="display:grid;gap:6px;">
+            <div class="row"><div><strong>Monthly Puzzle (Rare)</strong><p class="muted">7/10 fragments</p></div><span class="badge in-progress">En progreso</span></div>
+            <div class="row"><div><strong>Annual Series S3</strong><p class="muted">23/120 fragments</p></div><span class="badge locked">Bloqueado</span></div>
+            <div class="row"><div><strong>Monthly Puzzle (Epic)</strong><p class="muted">Claimed artwork</p></div><span class="badge unlocked">Desbloqueado</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Arte desbloqueado</h3>
+        <div class="gallery">
+          <figure><img src="https://picsum.photos/seed/aurora/320/200" alt="Aurora" style="width:100%;display:block;"><figcaption>Aurora Fragment</figcaption></figure>
+          <figure><img src="https://picsum.photos/seed/neon/320/200" alt="Neon" style="width:100%;display:block;"><figcaption>Neon Dream</figcaption></figure>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collectible Art · Admin (mock)</title>
+  <style>
+    :root { --bg:#0c0f1a; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --primary:#fbbf24; --accent:#f97316; --radius:12px; --shadow:0 10px 24px rgba(0,0,0,0.25); --font:"Segoe UI",system-ui,-apple-system,sans-serif; }
+    *{box-sizing:border-box} body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);} .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;} .sidebar{background:linear-gradient(180deg,#111827,#0b0f1f);padding:18px;box-shadow:2px 0 12px rgba(0,0,0,0.35);} .content{padding:20px;max-width:1080px;margin:0 auto;} .brand{display:flex;align-items:center;gap:10px;margin-bottom:16px;} .dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:inline-block;} .muted{color:var(--muted);margin:0;} .card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.05);} .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));} .two-cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));} .row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);} h1,h2,h3{margin:0 0 6px;} .table{display:grid;gap:8px;} .gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));} .gallery figure{margin:0;border-radius:10px;overflow:hidden;background:#0d1222;} .gallery figcaption{padding:8px 10px;font-size:14px;} button{background:linear-gradient(135deg,var(--primary),var(--accent));border:none;color:#0b1020;font-weight:700;padding:10px 12px;border-radius:10px;cursor:pointer;} .btn-secondary{background:#1f2937;color:var(--text);border:1px solid rgba(255,255,255,0.08);}
+    @media(max-width:900px){.app{grid-template-columns:1fr;}.sidebar{order:2}.content{order:1}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <strong>Admin · Collectible</strong>
+          <p class="muted">Demo local</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="muted">Checklist Lote</p>
+        <ul class="muted" style="padding-left:16px;margin:6px 0 0;">
+          <li>Crear series</li>
+          <li>Definir tiers</li>
+          <li>Generar cartas</li>
+          <li>Publicar lote</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="muted">Alertas</p>
+        <ul class="muted" style="padding-left:16px;margin:6px 0 0;">
+          <li>Bajo stock Tier Rare</li>
+          <li>Pedidos pendientes: 14</li>
+        </ul>
+      </div>
+    </aside>
+    <main class="content">
+      <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <h1>Panel de Administración</h1>
+          <p class="muted">Visión general de catálogo, lotes y pedidos.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-secondary">Nuevo lote</button>
+          <button>Generar cartas</button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="card"><p class="muted">Lotes activos</p><h2>2</h2><p class="muted">PUBLISHED</p></div>
+        <div class="card"><p class="muted">Series totales</p><h2>20</h2><p class="muted">10 por lote</p></div>
+        <div class="card"><p class="muted">Definiciones</p><h2>2,000</h2><p class="muted">100 por serie</p></div>
+        <div class="card"><p class="muted">Pedidos pendientes</p><h2>14</h2><p class="muted">Checkout pendiente</p></div>
+      </section>
+
+      <section class="two-cols">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <h3 style="margin:0">Lotes en preparación</h3>
+            <button class="btn-secondary" style="padding:6px 10px;">Ver todos</button>
+          </div>
+          <div class="table">
+            <div class="row"><div><strong>Lote Dic 2025</strong><p class="muted">ID: 2025-12</p></div><div style="text-align:right;"><p class="muted">Borrador</p><p class="muted">2025-12-01</p></div></div>
+            <div class="row"><div><strong>Lote Ene 2026</strong><p class="muted">ID: 2026-01</p></div><div style="text-align:right;"><p class="muted">Borrador</p><p class="muted">2025-12-03</p></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <h3 style="margin:0">Pedidos pendientes</h3>
+            <button class="btn-secondary" style="padding:6px 10px;">Ir a Orders</button>
+          </div>
+          <div class="table">
+            <div class="row"><div><strong>ORD-1042</strong><p class="muted">Pago pendiente</p></div><div style="text-align:right;"><p class="muted">Usuario 123</p><p class="muted">2025-12-07</p></div></div>
+            <div class="row"><div><strong>ORD-1041</strong><p class="muted">Pago pendiente</p></div><div style="text-align:right;"><p class="muted">Usuario 221</p><p class="muted">2025-12-07</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <h3 style="margin:0">Vista previa de cartas</h3>
+          <button class="btn-secondary" style="padding:6px 10px;">Ver catálogo</button>
+        </div>
+        <div class="gallery">
+          <figure><img src="https://picsum.photos/seed/card1/200/120" alt="card1" style="width:100%;display:block;"><figcaption>S3-42 Mythic</figcaption></figure>
+          <figure><img src="https://picsum.photos/seed/card2/200/120" alt="card2" style="width:100%;display:block;"><figcaption>S7-18 Rare</figcaption></figure>
+          <figure><img src="https://picsum.photos/seed/card3/200/120" alt="card3" style="width:100%;display:block;"><figcaption>S1-05 Epic</figcaption></figure>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
