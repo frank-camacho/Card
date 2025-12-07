@@ -2,8 +2,8 @@ const API_BASE_URL =
   // Prefer env override; fall back to local dev server
   (import.meta as any).env?.VITE_API_BASE_URL ?? "http://localhost:3000/api";
 
-// Backend mounts catalog router under /api/catalog and then prefixes /catalog/*
-const CARD_BASE = `${API_BASE_URL}/catalog/catalog/cards`;
+// Backend mounts catalog router under /api/catalog and routes are relative.
+const CARD_BASE = `${API_BASE_URL}/catalog/cards`;
 
 export interface CardDefinitionPayload {
   lotId: string;

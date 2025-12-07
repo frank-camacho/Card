@@ -13,28 +13,28 @@ export function createCatalogRouter(service: CatalogService) {
 	const router = Router();
 
 	// LOTS
-	router.get("/catalog/lots/:lotId", controller.getLotById);
-	router.post("/catalog/lots", controller.createLot);
-	router.post("/catalog/lots/:lotId/publish", controller.publishLot);
-	router.post("/catalog/lots/:lotId/close", controller.closeLot);
-	router.get("/catalog/lots/active", controller.listActiveLots);
+	router.get("/lots/:lotId", controller.getLotById);
+	router.post("/lots", controller.createLot);
+	router.post("/lots/:lotId/publish", controller.publishLot);
+	router.post("/lots/:lotId/close", controller.closeLot);
+	router.get("/lots/active", controller.listActiveLots);
 
 	// SERIES
-	router.get("/catalog/lots/:lotId/series", controller.listSeriesByLot);
-	router.post("/catalog/lots/:lotId/series", controller.createSeries);
-	router.put("/catalog/series/:seriesId", controller.updateSeries);
+	router.get("/lots/:lotId/series", controller.listSeriesByLot);
+	router.post("/lots/:lotId/series", controller.createSeries);
+	router.put("/series/:seriesId", controller.updateSeries);
 
 	// TIERS
-	router.get("/catalog/lots/:lotId/tiers", controller.listTiersByLot);
-	router.post("/catalog/lots/:lotId/tiers/define", controller.defineTiersForLot);
+	router.get("/lots/:lotId/tiers", controller.listTiersByLot);
+	router.post("/lots/:lotId/tiers/define", controller.defineTiersForLot);
 
 	// CARD DEFINITIONS
-	router.post("/catalog/lots/:lotId/cards/generate", controller.generateCardDefinitionsForLot);
-	router.get("/catalog/cards", controller.listCardDefinitions);
-	router.get("/catalog/cards/:cardId", controller.getCardDefinition);
-	router.post("/catalog/cards", controller.createCardDefinition);
-	router.put("/catalog/cards/:cardId", controller.updateCardDefinition);
-	router.delete("/catalog/cards/:cardId", controller.deleteCardDefinition);
+	router.post("/lots/:lotId/cards/generate", controller.generateCardDefinitionsForLot);
+	router.get("/cards", controller.listCardDefinitions);
+	router.get("/cards/:cardId", controller.getCardDefinition);
+	router.post("/cards", controller.createCardDefinition);
+	router.put("/cards/:cardId", controller.updateCardDefinition);
+	router.delete("/cards/:cardId", controller.deleteCardDefinition);
 
 	return router;
 }

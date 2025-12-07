@@ -1,8 +1,7 @@
 import { http } from "./http";
 
-// Backend mounts catalog router under /api/catalog and internally prefixes /catalog/*,
-// so the effective base becomes /api/catalog/catalog.
-const BASE = "/catalog/catalog/cards";
+// Backend mounts catalog router under /api/catalog, and routes are relative.
+const BASE = "/catalog/cards";
 
 export interface CardDefinitionPayload {
   lotId: string;

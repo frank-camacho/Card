@@ -14,3 +14,4 @@ Formato por entrada:
 - 2025-12-04T22:19:40+01:00 - frontend/app/src/api/cards.ts - Ajustado BASE a /catalog/catalog/cards para alinearse con rutas actuales del backend.
 - 2025-12-07T19:30:09+01:00 - frontend/admin/src/api/cards.ts - Helper fetch nativo para CRUD de definiciones de cartas y generación por lote, alineado con rutas actuales.
 - 2025-12-07T19:32:04+01:00 - frontend/admin/src/components/forms/CardDefinitionForm.tsx y routes/CardsDefinitionPage.tsx - Integración básica del helper: construcción de payload y funciones CRUD reutilizables para el panel admin.
+- 2025-12-07T19:34:17+01:00 - backend/src/modules/catalog/catalog.routes.ts y helpers de cards en frontend - Simplificado prefijo a /api/catalog/cards (sin doble /catalog); helpers actualizados.
