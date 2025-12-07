@@ -18,3 +18,4 @@ Formato por entrada:
 - 2025-12-07T19:39:28+01:00 - frontend/app (App.tsx, main.tsx, DashboardPage.tsx) y frontend/admin (App.tsx, main.tsx, AdminDashboardPage.tsx) - Dashboards básicos para usuario y admin con métricas mock e integración de React.
 - 2025-12-07T19:43:36+01:00 - frontend/app/src/data/mockData.ts y frontend/admin/src/data/mockData.ts - Datos dummy (usuarios, inventario, pedidos, previews con imágenes de prueba) conectados a los dashboards.
 - 2025-12-07T19:47:38+01:00 - frontend/app y frontend/admin estilos - Se añadieron styles.css y se migraron dashboards a clases reutilizables con layout consistente.
+- 2025-12-07T19:51:05+01:00 - frontend/app y frontend/admin shells - Se agregaron AppShell/AdminShell con topbar, sidebar y layout; estilos extendidos para navegación y acciones.

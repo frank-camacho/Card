@@ -20,6 +20,66 @@ body {
   color: var(--text);
 }
 
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justifyContent: space-between;
+  padding: 16px 24px;
+  background: #111827;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #111827);
+  display: inline-block;
+}
+
+.logo-dot.admin {
+  background: linear-gradient(135deg, #fbbf24, #ef4444);
+}
+
+.nav-links {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.nav-link {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
 .page {
   padding: 24px;
   max-width: 1200px;
@@ -134,4 +194,92 @@ body {
 .gallery figcaption {
   padding: 8px 10px;
   font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  padding: 16px 24px 32px;
+}
+
+.sidebar {
+  display: grid;
+  gap: 12px;
+}
+
+.sidebar-card {
+  background: var(--card);
+  padding: 14px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.quick-links {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.content {
+  display: grid;
+  gap: 12px;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: var(--text);
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary.sm,
+.btn-secondary.sm {
+  padding: 8px 12px;
+}
+
+.nav-link,
+.btn-primary,
+.btn-secondary,
+.quick-links li {
+  transition: all 0.15s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.btn-secondary:hover {
+  filter: brightness(0.97);
+}
+
+.quick-links li:hover {
+  color: var(--text);
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    order: 2;
+  }
+  .content {
+    order: 1;
+  }
+  .topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }
