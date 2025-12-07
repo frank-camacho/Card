@@ -4,12 +4,13 @@
   "description": "Backend for a collectible art system (catalog, inventory, orders, unlocks)",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "nodemon --watch src --exec ts-node src/index.ts",
-    "build": "tsc --project ./tsconfig.json",
-    "start": "node dist/index.js",
-    "type-check": "tsc --noEmit",
-    "format": "prettier --write \"src/**/*.{ts,js,json,md}\"",
-    "lint": "eslint . --ext .ts"
+    "dev": "npm run dev --prefix backend",
+    "build": "npm run build --prefix backend",
+    "start": "npm run start --prefix backend",
+    "type-check": "npm run type-check --prefix backend",
+    "format": "npm run format --prefix backend",
+    "lint": "npm run lint --prefix backend",
+    "install-all": "npm install --prefix backend && npm install --prefix frontend/app && npm install --prefix frontend/admin"
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -20,14 +21,9 @@
     "@types/cors": "^2.8.12",
     "@types/express": "^4.17.17",
     "@types/node": "^18.16.0",
-    "nodemon": "^2.0.22",
+    "nodemon": "^3.1.11",
     "ts-node": "^10.9.1",
     "typescript": "^5.1.6"
   },
   "license": "MIT"
-}
-{
-  "name": "project-root",
-  "version": "0.0.0",
-  "private": true
 }
