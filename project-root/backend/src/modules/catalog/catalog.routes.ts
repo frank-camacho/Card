@@ -12,6 +12,9 @@ export function createCatalogRouter(service: CatalogService) {
 	const controller = createCatalogController(service);
 	const router = Router();
 
+	// Root of /api/catalog
+	router.get("/", (_req, res) => res.json({ status: "ok", message: "Catalog module" }));
+
 	// LOTS
 	router.get("/lots/:lotId", controller.getLotById);
 	router.post("/lots", controller.createLot);

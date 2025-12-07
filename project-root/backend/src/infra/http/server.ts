@@ -63,6 +63,11 @@ export function createServer(): Application {
   const rootRouter = createRootRouter(deps);
   app.use("/api", rootRouter);
 
+  // Root info
+  app.get("/", (_req: Request, res: Response) =>
+    res.json({ status: "ok", message: "Collectible Art API (local)", docs: "/api/health" })
+  );
+
   // Health-check at root
   app.get("/health", (_req: Request, res: Response) => res.json({ status: "ok" }));
 

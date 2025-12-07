@@ -31,6 +31,9 @@ export function createRootRouter(deps: RootRouterDependencies) {
   const ordersRouter = createOrdersRouter(deps.ordersService);
   const unlocksRouter = createUnlocksRouter(deps.unlocksService);
 
+  // Root of /api
+  router.get("/", (_req, res) => res.json({ status: "ok", message: "API root", health: "/api/health" }));
+
   router.use("/catalog", catalogRouter);
   router.use("/inventory", inventoryRouter);
   router.use("/orders", ordersRouter);
