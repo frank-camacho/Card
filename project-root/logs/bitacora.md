@@ -22,3 +22,4 @@ Formato por entrada:
 - 2025-12-07T19:57:19+01:00 - index.html local y api/http.ts en app - Landing local con instrucciones y enlaces; cliente Axios base http://localhost:3000/api por defecto.
 - 2025-12-07T20:00:23+01:00 - start-local.ps1 e index.html - Script para lanzar backend y frontends en paralelo y abrir URLs locales; landing actualizada con la instrucción rápida.
 - 2025-12-07T20:07:14+01:00 - backend rutas raíz - Añadidos endpoints de bienvenida en /, /api y /api/catalog para evitar 404 en local.
+- 2025-12-07T20:10:19+01:00 - frontend/app y admin package.json - Añadidos scripts dev/build/preview para Vite; scripts de arranque usarán npm run dev correctamente.
