@@ -10,10 +10,6 @@ import {
   OrderStatus,
   PaymentStatus,
   TierStockInfo,
-  TierAvailabilityStatus,
-  CreateOrderInput,
-  CreateOrderItemInput,
-  PurchaseResult,
 } from "./orders.types";
 
 import { TierLevel } from "../catalog/catalog.types";
@@ -58,7 +54,10 @@ export interface UpdateTierStockInput {
 export interface OrdersRepository {
   // Orders
   createOrder(input: CreateOrderRecordInput): Promise<Order>;
-  updateOrder(orderId: string, input: UpdateOrderStatusInput): Promise<Order | null>;
+  updateOrder(
+    orderId: string,
+    input: UpdateOrderStatusInput
+  ): Promise<Order | null>;
   findOrderById(orderId: string): Promise<Order | null>;
   listOrdersByUser(userId: string): Promise<Order[]>;
 
@@ -126,15 +125,20 @@ export class InMemoryOrdersRepository implements OrdersRepository {
     return order;
   }
 
-  public async updateOrder(orderId: string, input: UpdateOrderStatusInput): Promise<Order | null> {
+  public async updateOrder(
+    orderId: string,
+    input: UpdateOrderStatusInput
+  ): Promise<Order | null> {
     const existing = this.orders.get(orderId);
     if (!existing) return null;
+
     const updated: Order = {
       ...existing,
       status: input.status ?? existing.status,
       paymentStatus: input.paymentStatus ?? existing.paymentStatus,
       updatedAt: new Date(),
     };
+
     this.orders.set(orderId, updated);
     return updated;
   }
@@ -150,7 +154,6 @@ export class InMemoryOrdersRepository implements OrdersRepository {
   // --- Tier stock -------------------------------------------------------
   public async upsertTierStockInfo(info: TierStockInfo): Promise<TierStockInfo> {
     const key = this.tierKey(info.lotId, info.tierId);
-    // ensure remainingCards is consistent
     const normalized: TierStockInfo = {
       ...info,
       remainingCards: Math.max(0, info.totalCards - info.soldCards),
@@ -159,7 +162,10 @@ export class InMemoryOrdersRepository implements OrdersRepository {
     return normalized;
   }
 
-  public async getTierStockInfo(lotId: string, tierId: string): Promise<TierStockInfo | null> {
+  public async getTierStockInfo(
+    lotId: string,
+    tierId: string
+  ): Promise<TierStockInfo | null> {
     const key = this.tierKey(lotId, tierId);
     return this.tierStock.get(key) ?? null;
   }
@@ -171,23 +177,23 @@ export class InMemoryOrdersRepository implements OrdersRepository {
       .map(([, v]) => v);
   }
 
-  public async updateTierStock(input: UpdateTierStockInput): Promise<TierStockInfo | null> {
+  public async updateTierStock(
+    input: UpdateTierStockInput
+  ): Promise<TierStockInfo | null> {
     const key = this.tierKey(input.lotId, input.tierId);
     const existing = this.tierStock.get(key);
     if (!existing) return null;
+
     const soldCards = Math.max(0, existing.soldCards + input.soldDelta);
     const remainingCards = Math.max(0, existing.totalCards - soldCards);
+
     const updated: TierStockInfo = {
       ...existing,
       soldCards,
       remainingCards,
     };
+
     this.tierStock.set(key, updated);
     return updated;
   }
 }
-
-export { CreateOrderRecordInput, UpdateOrderStatusInput, UpdateTierStockInput, OrdersRepository, InMemoryOrdersRepository };
-// Orders repository
-
-export {};

@@ -39,14 +39,33 @@ export interface CreateAnnualArtUnlockInput {
  */
 export interface UnlocksRepository {
   // Monthly unlocks
-  createMonthlyUnlock(input: CreateMonthlyArtUnlockInput): Promise<MonthlyArtUnlock>;
-  listMonthlyUnlocksForUser(userId: string, filters?: MonthlyUnlockFilters): Promise<MonthlyArtUnlock[]>;
-  findMonthlyUnlock(userId: string, year: number, month: number, tierLevel: TierLevel): Promise<MonthlyArtUnlock | null>;
+  createMonthlyUnlock(
+    input: CreateMonthlyArtUnlockInput
+  ): Promise<MonthlyArtUnlock>;
+  listMonthlyUnlocksForUser(
+    userId: string,
+    filters?: MonthlyUnlockFilters
+  ): Promise<MonthlyArtUnlock[]>;
+  findMonthlyUnlock(
+    userId: string,
+    year: number,
+    month: number,
+    tierLevel: TierLevel
+  ): Promise<MonthlyArtUnlock | null>;
 
   // Annual unlocks
-  createAnnualUnlock(input: CreateAnnualArtUnlockInput): Promise<AnnualArtUnlock>;
-  listAnnualUnlocksForUser(userId: string, filters?: AnnualUnlockFilters): Promise<AnnualArtUnlock[]>;
-  findAnnualUnlock(userId: string, year: number, seriesId: string): Promise<AnnualArtUnlock | null>;
+  createAnnualUnlock(
+    input: CreateAnnualArtUnlockInput
+  ): Promise<AnnualArtUnlock>;
+  listAnnualUnlocksForUser(
+    userId: string,
+    filters?: AnnualUnlockFilters
+  ): Promise<AnnualArtUnlock[]>;
+  findAnnualUnlock(
+    userId: string,
+    year: number,
+    seriesId: string
+  ): Promise<AnnualArtUnlock | null>;
 
   // Combined overview
   getUserUnlocksOverview(userId: string): Promise<UserUnlocksOverview>;
@@ -68,7 +87,9 @@ export class InMemoryUnlocksRepository implements UnlocksRepository {
     return `${prefix}_${next}`;
   }
 
-  public async createMonthlyUnlock(input: CreateMonthlyArtUnlockInput): Promise<MonthlyArtUnlock> {
+  public async createMonthlyUnlock(
+    input: CreateMonthlyArtUnlockInput
+  ): Promise<MonthlyArtUnlock> {
     const id = this.generateId("mu");
     const now = new Date();
     const rec: MonthlyArtUnlock = {
@@ -86,20 +107,44 @@ export class InMemoryUnlocksRepository implements UnlocksRepository {
     return rec;
   }
 
-  public async listMonthlyUnlocksForUser(userId: string, filters?: MonthlyUnlockFilters): Promise<MonthlyArtUnlock[]> {
-    let items = Array.from(this.monthlyUnlocks.values()).filter((u) => u.userId === userId);
-    if (filters?.year !== undefined) items = items.filter((u) => u.year === filters.year);
-    if (filters?.month !== undefined) items = items.filter((u) => u.month === filters.month);
-    if (filters?.tierLevel !== undefined) items = items.filter((u) => u.tierLevel === filters.tierLevel);
+  public async listMonthlyUnlocksForUser(
+    userId: string,
+    filters?: MonthlyUnlockFilters
+  ): Promise<MonthlyArtUnlock[]> {
+    let items = Array.from(this.monthlyUnlocks.values()).filter(
+      (u) => u.userId === userId
+    );
+    if (filters?.year !== undefined) {
+      items = items.filter((u) => u.year === filters.year);
+    }
+    if (filters?.month !== undefined) {
+      items = items.filter((u) => u.month === filters.month);
+    }
+    if (filters?.tierLevel !== undefined) {
+      items = items.filter((u) => u.tierLevel === filters.tierLevel);
+    }
     return items;
   }
 
-  public async findMonthlyUnlock(userId: string, year: number, month: number, tierLevel: TierLevel): Promise<MonthlyArtUnlock | null> {
-    const found = Array.from(this.monthlyUnlocks.values()).find((u) => u.userId === userId && u.year === year && u.month === month && u.tierLevel === tierLevel);
+  public async findMonthlyUnlock(
+    userId: string,
+    year: number,
+    month: number,
+    tierLevel: TierLevel
+  ): Promise<MonthlyArtUnlock | null> {
+    const found = Array.from(this.monthlyUnlocks.values()).find(
+      (u) =>
+        u.userId === userId &&
+        u.year === year &&
+        u.month === month &&
+        u.tierLevel === tierLevel
+    );
     return found ?? null;
   }
 
-  public async createAnnualUnlock(input: CreateAnnualArtUnlockInput): Promise<AnnualArtUnlock> {
+  public async createAnnualUnlock(
+    input: CreateAnnualArtUnlockInput
+  ): Promise<AnnualArtUnlock> {
     const id = this.generateId("au");
     const now = new Date();
     const rec: AnnualArtUnlock = {
@@ -118,26 +163,46 @@ export class InMemoryUnlocksRepository implements UnlocksRepository {
     return rec;
   }
 
-  public async listAnnualUnlocksForUser(userId: string, filters?: AnnualUnlockFilters): Promise<AnnualArtUnlock[]> {
-    let items = Array.from(this.annualUnlocks.values()).filter((u) => u.userId === userId);
-    if (filters?.year !== undefined) items = items.filter((u) => u.year === filters.year);
-    if (filters?.seriesId !== undefined) items = items.filter((u) => u.seriesId === filters.seriesId);
+  public async listAnnualUnlocksForUser(
+    userId: string,
+    filters?: AnnualUnlockFilters
+  ): Promise<AnnualArtUnlock[]> {
+    let items = Array.from(this.annualUnlocks.values()).filter(
+      (u) => u.userId === userId
+    );
+    if (filters?.year !== undefined) {
+      items = items.filter((u) => u.year === filters.year);
+    }
+    if (filters?.seriesId !== undefined) {
+      items = items.filter((u) => u.seriesId === filters.seriesId);
+    }
     return items;
   }
 
-  public async findAnnualUnlock(userId: string, year: number, seriesId: string): Promise<AnnualArtUnlock | null> {
-    const found = Array.from(this.annualUnlocks.values()).find((u) => u.userId === userId && u.year === year && u.seriesId === seriesId);
+  public async findAnnualUnlock(
+    userId: string,
+    year: number,
+    seriesId: string
+  ): Promise<AnnualArtUnlock | null> {
+    const found = Array.from(this.annualUnlocks.values()).find(
+      (u) => u.userId === userId && u.year === year && u.seriesId === seriesId
+    );
     return found ?? null;
   }
 
-  public async getUserUnlocksOverview(userId: string): Promise<UserUnlocksOverview> {
-    const monthly = Array.from(this.monthlyUnlocks.values()).filter((u) => u.userId === userId);
-    const annual = Array.from(this.annualUnlocks.values()).filter((u) => u.userId === userId);
-    return { userId, monthlyUnlocks: monthly, annualUnlocks: annual } as UserUnlocksOverview;
+  public async getUserUnlocksOverview(
+    userId: string
+  ): Promise<UserUnlocksOverview> {
+    const monthly = Array.from(this.monthlyUnlocks.values()).filter(
+      (u) => u.userId === userId
+    );
+    const annual = Array.from(this.annualUnlocks.values()).filter(
+      (u) => u.userId === userId
+    );
+    return {
+      userId,
+      monthlyUnlocks: monthly,
+      annualUnlocks: annual,
+    } as UserUnlocksOverview;
   }
 }
-
-export { CreateMonthlyArtUnlockInput, CreateAnnualArtUnlockInput, UnlocksRepository, InMemoryUnlocksRepository };
-// Unlocks repository
-
-export {};
