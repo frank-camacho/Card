@@ -19,3 +19,4 @@ Formato por entrada:
 - 2025-12-07T19:43:36+01:00 - frontend/app/src/data/mockData.ts y frontend/admin/src/data/mockData.ts - Datos dummy (usuarios, inventario, pedidos, previews con imágenes de prueba) conectados a los dashboards.
 - 2025-12-07T19:47:38+01:00 - frontend/app y frontend/admin estilos - Se añadieron styles.css y se migraron dashboards a clases reutilizables con layout consistente.
 - 2025-12-07T19:51:05+01:00 - frontend/app y frontend/admin shells - Se agregaron AppShell/AdminShell con topbar, sidebar y layout; estilos extendidos para navegación y acciones.
+- 2025-12-07T19:57:19+01:00 - index.html local y api/http.ts en app - Landing local con instrucciones y enlaces; cliente Axios base http://localhost:3000/api por defecto.
