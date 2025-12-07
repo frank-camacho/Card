@@ -23,3 +23,4 @@ Formato por entrada:
 - 2025-12-07T20:00:23+01:00 - start-local.ps1 e index.html - Script para lanzar backend y frontends en paralelo y abrir URLs locales; landing actualizada con la instrucción rápida.
 - 2025-12-07T20:07:14+01:00 - backend rutas raíz - Añadidos endpoints de bienvenida en /, /api y /api/catalog para evitar 404 en local.
 - 2025-12-07T20:10:19+01:00 - frontend/app y admin package.json - Añadidos scripts dev/build/preview para Vite; scripts de arranque usarán npm run dev correctamente.
+- 2025-12-07T20:12:19+01:00 - index.html - Añadido rel=\"noopener noreferrer\" en links y clase para evitar estilos inline.
