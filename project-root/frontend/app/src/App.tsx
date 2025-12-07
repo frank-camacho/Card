@@ -1,3 +1,6 @@
-// App root
+import React from "react";
+import DashboardPage from "./routes/DashboardPage";
 
-export {};
+export default function App() {
+  return <DashboardPage />;
+}

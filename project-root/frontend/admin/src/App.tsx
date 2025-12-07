@@ -1,3 +1,6 @@
-// Admin App
+import React from "react";
+import AdminDashboardPage from "./routes/AdminDashboardPage";
 
-export {};
+export default function App() {
+  return <AdminDashboardPage />;
+}
