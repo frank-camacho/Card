@@ -1,36 +1,18 @@
 import React from "react";
-
-type TierSummary = {
-  label: string;
-  owned: number;
-  remaining: number;
-};
-
-type UnlockSummary = {
-  title: string;
-  status: "locked" | "unlocked" | "in-progress";
-  detail: string;
-};
-
-const mockTiers: TierSummary[] = [
-  { label: "Common", owned: 48, remaining: 52 },
-  { label: "Rare", owned: 12, remaining: 18 },
-  { label: "Epic", owned: 4, remaining: 6 },
-  { label: "Mythic", owned: 1, remaining: 4 },
-];
-
-const mockUnlocks: UnlockSummary[] = [
-  { title: "Monthly Puzzle (Tier Rare)", status: "in-progress", detail: "7/10 fragments" },
-  { title: "Annual Series S3", status: "locked", detail: "23/120 fragments" },
-  { title: "Monthly Puzzle (Tier Epic)", status: "unlocked", detail: "Claimed artwork" },
-];
+import {
+  mockUser,
+  mockInventory,
+  mockTiers,
+  mockUnlocks,
+  mockGallery,
+} from "../data/mockData";
 
 export default function DashboardPage() {
   return (
     <div style={pageStyles.wrapper}>
       <header style={pageStyles.header}>
         <div>
-          <h1 style={{ margin: 0 }}>Mi Colección</h1>
+          <h1 style={{ margin: 0 }}>Hola, {mockUser.name}</h1>
           <p style={{ margin: "4px 0 0", color: "#4b5563" }}>
             Resumen rápido de tu avance, pedidos y desbloqueos.
           </p>
@@ -42,21 +24,23 @@ export default function DashboardPage() {
         <div style={cardStyle}>
           <h3 style={cardTitle}>Inventario</h3>
           <p style={muted}>Total cartas</p>
-          <div style={bigNumber}>65</div>
-          <p style={muted}>Definiciones únicas: 54</p>
+          <div style={bigNumber}>{mockInventory.totalCards}</div>
+          <p style={muted}>Definiciones únicas: {mockInventory.uniqueDefinitions}</p>
         </div>
 
         <div style={cardStyle}>
           <h3 style={cardTitle}>Pedidos</h3>
           <p style={muted}>Último pedido</p>
-          <div style={bigNumber}>ORD-1021</div>
-          <p style={muted}>Estado: Confirmado</p>
+          <div style={bigNumber}>{mockInventory.lastOrderId}</div>
+          <p style={muted}>Estado: {mockInventory.lastOrderStatus}</p>
         </div>
 
         <div style={cardStyle}>
           <h3 style={cardTitle}>Próximo desbloqueo</h3>
-          <p style={bigNumberSmall}>3 fragmentos faltantes</p>
-          <p style={muted}>Tier Rare · Lote 2025-12</p>
+          <p style={bigNumberSmall}>{mockInventory.nextUnlock.missingFragments} fragmentos faltantes</p>
+          <p style={muted}>
+            Tier {mockInventory.nextUnlock.tier} · Lote {mockInventory.nextUnlock.lot}
+          </p>
         </div>
       </section>
 
@@ -97,6 +81,17 @@ export default function DashboardPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section style={{ ...cardStyle, marginTop: 12 }}>
+        <h3 style={cardTitle}>Arte desbloqueado</h3>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12 }}>
+          {mockGallery.map((art) => (
+            <figure key={art.id} style={{ margin: 0, background: "#f9fafb", borderRadius: 8, overflow: "hidden" }}>
+              <img src={art.imageUrl} alt={art.title} style={{ width: "100%", display: "block" }} />
+              <figcaption style={{ padding: "8px 10px", fontSize: 14 }}>{art.title}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
     </div>

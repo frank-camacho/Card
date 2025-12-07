@@ -1,34 +1,10 @@
 import React from "react";
-
-type Metric = {
-  label: string;
-  value: string | number;
-  helper?: string;
-};
-
-type TableRow = {
-  id: string;
-  name: string;
-  status: string;
-  updatedAt: string;
-};
-
-const metrics: Metric[] = [
-  { label: "Lotes activos", value: 2, helper: "PUBLISHED" },
-  { label: "Series totales", value: 20, helper: "10 por lote" },
-  { label: "Definiciones de cartas", value: "2,000", helper: "100 por serie" },
-  { label: "Pedidos pendientes", value: 14, helper: "Checkout pendiente" },
-];
-
-const pendingLots: TableRow[] = [
-  { id: "2025-12", name: "Lote Dic 2025", status: "Borrador", updatedAt: "2025-12-01" },
-  { id: "2026-01", name: "Lote Ene 2026", status: "Borrador", updatedAt: "2025-12-03" },
-];
-
-const openOrders: TableRow[] = [
-  { id: "ORD-1042", name: "Usuario 123", status: "Pago pendiente", updatedAt: "2025-12-07" },
-  { id: "ORD-1041", name: "Usuario 221", status: "Pago pendiente", updatedAt: "2025-12-07" },
-];
+import {
+  mockAdminMetrics,
+  mockPendingLots,
+  mockOpenOrders,
+  mockPreviewCards,
+} from "../data/mockData";
 
 export default function AdminDashboardPage() {
   return (
@@ -47,7 +23,7 @@ export default function AdminDashboardPage() {
       </header>
 
       <section style={pageStyles.grid}>
-        {metrics.map((m) => (
+        {mockAdminMetrics.map((m) => (
           <div key={m.label} style={cardStyle}>
             <p style={muted}>{m.label}</p>
             <div style={bigNumber}>{m.value}</div>
@@ -63,7 +39,7 @@ export default function AdminDashboardPage() {
             <button style={linkButton}>Ver todos</button>
           </div>
           <div style={table}>
-            {pendingLots.map((row) => (
+            {mockPendingLots.map((row) => (
               <div key={row.id} style={tableRow}>
                 <div>
                   <strong>{row.name}</strong>
@@ -84,7 +60,7 @@ export default function AdminDashboardPage() {
             <button style={linkButton}>Ir a Orders</button>
           </div>
           <div style={table}>
-            {openOrders.map((row) => (
+            {mockOpenOrders.map((row) => (
               <div key={row.id} style={tableRow}>
                 <div>
                   <strong>{row.id}</strong>
@@ -97,6 +73,21 @@ export default function AdminDashboardPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section style={{ ...cardStyle, marginTop: 12 }}>
+        <div style={sectionHeader}>
+          <h3 style={cardTitle}>Vista previa de cartas</h3>
+          <button style={linkButton}>Ver catálogo</button>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12 }}>
+          {mockPreviewCards.map((card) => (
+            <figure key={card.id} style={{ margin: 0, background: "#f9fafb", borderRadius: 8, overflow: "hidden" }}>
+              <img src={card.imageUrl} alt={card.name} style={{ width: "100%", display: "block" }} />
+              <figcaption style={{ padding: "8px 10px", fontSize: 14 }}>{card.name}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
     </div>

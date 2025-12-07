@@ -16,3 +16,4 @@ Formato por entrada:
 - 2025-12-07T19:32:04+01:00 - frontend/admin/src/components/forms/CardDefinitionForm.tsx y routes/CardsDefinitionPage.tsx - Integración básica del helper: construcción de payload y funciones CRUD reutilizables para el panel admin.
 - 2025-12-07T19:34:17+01:00 - backend/src/modules/catalog/catalog.routes.ts y helpers de cards en frontend - Simplificado prefijo a /api/catalog/cards (sin doble /catalog); helpers actualizados.
 - 2025-12-07T19:39:28+01:00 - frontend/app (App.tsx, main.tsx, DashboardPage.tsx) y frontend/admin (App.tsx, main.tsx, AdminDashboardPage.tsx) - Dashboards básicos para usuario y admin con métricas mock e integración de React.
+- 2025-12-07T19:43:36+01:00 - frontend/app/src/data/mockData.ts y frontend/admin/src/data/mockData.ts - Datos dummy (usuarios, inventario, pedidos, previews con imágenes de prueba) conectados a los dashboards.
